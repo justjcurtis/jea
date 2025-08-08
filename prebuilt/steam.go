@@ -1,7 +1,7 @@
 package prebuilt
 
 import (
-	"jea/lib"
+	"github.com/justjcurtis/jea/lib"
 	"math"
 	"math/rand"
 	"time"

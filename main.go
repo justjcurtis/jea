@@ -5,7 +5,7 @@ package main
 
 import (
 	"fmt"
-	"jea/prebuilt"
+	"github.com/justjcurtis/jea/prebuilt"
 	"time"
 )
 
