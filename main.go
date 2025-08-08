@@ -16,8 +16,7 @@ func sleep(ms int) {
 	time.Sleep(time.Duration(ms) * time.Millisecond)
 }
 
-func printMug() {
-	mug := `⢀⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣤⣤⣤⣴⣶⣶⣶⣶⣶⣶⣶⣶⣤⣤⣤⣤⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+var mug = `⢀⣤⣤⣤⣤⣤⣶⣶⣶⣶⣶⣤⣤⣤⣴⣶⣶⣶⣶⣶⣶⣶⣶⣤⣤⣤⣤⣤⣤⣤⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⣿⣿⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⢛⣯⣭⣿⡇⠀⠀⣀⣀⣀⣀⠀⠀⠀⠀
 ⣿⣿⠀⠀⢠⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠈⣀⣈⣿⣧⡶⠛⠛⠛⠛⠻⣿⣶⡄⠀
 ⣿⣿⠀⠀⣾⡏⢻⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠛⣉⣭⣭⣿⣧⣤⣶⣶⣶⣤⡀⠀⢻⣿⡄
@@ -32,20 +31,18 @@ func printMug() {
 ⠀⢿⣿⣅⣀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠛⠛⠻⠟⠛⠛⠋⠉⠁⠀⠀⠀⣙⣛⣿⣿⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠈⠙⠻⠿⠿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠿⠟⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 `
-	fmt.Println(mug)
-}
 
 func main() {
-	steam := prebuilt.NewSteam(32, 7, 300)
+	steam := prebuilt.NewSteam(32, 7, 320)
 	steam.Init()
 	//ticker
-	ticker := time.NewTicker(100 * time.Millisecond)
+	ticker := time.NewTicker(125 * time.Millisecond)
 	for {
 		<-ticker.C
 		clearTerminal()
 		steam.Update()
 		result := steam.Display()
 		fmt.Print(result)
-		printMug()
+		fmt.Print(mug)
 	}
 }
