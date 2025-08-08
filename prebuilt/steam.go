@@ -25,46 +25,23 @@ func updateFunc(p *lib.Particles) {
 
 		// Decrease TTL
 		particle.TTL -= deltaMs
-
-		// random x nudge
-		nudge := rand.Float64()*0.2 - 0.1 // random nudge between -0.05 and 0.05
-		particle.X += nudge
 	}
 }
 
 func densityFunc(particleCount int64) rune {
-	value := math.Pow(float64(particleCount)/1.2, 1.2) // Adjust the exponent to control density scaling
+	contrast := 1.5
+	value := math.Pow(float64(particleCount)/contrast, contrast) // Adjust exponent to control density scaling
 	switch {
-	case value < 5:
-		return ' ' // no visible steam
-	case value < 10:
-		return '`' // trace mist
-	case value < 15:
-		return '"' // light mist
-	case value < 20:
-		return ':' // light curling steam
-	case value < 22:
-		return ';' // light steam
-	case value < 25:
-		return '|' // moderate steam
-	case value < 27:
-		return '}' // visible steam
-	case value < 30:
-		return '{' // thicker steam
-	case value < 35:
-		return ')' // visible curling steam
-	case value < 37:
-		return '(' // dense mist
-	case value < 40:
-		return '~' // dense steam
-	case value < 45:
-		return '=' // thick mist
-	case value < 50:
-		return '$' // heavy steam
-	case value < 70:
-		return '#' // heavy, dense steam
+	case value < 4:
+		return ' ' // empty
+	case value < 8:
+		return '░' // light shade
+	case value < 16:
+		return '▒' // medium shade
+	case value < 32:
+		return '▓' // dark shade
 	default:
-		return '@' // maximum saturation
+		return '█' // full block
 	}
 }
 
@@ -72,8 +49,8 @@ func NewSteam(width, height, maxCount int) *Steam {
 	options := lib.ParticleOptions{
 		Width:    float64(width),
 		Height:   float64(height),
-		MaxSpeed: 4.0,
-		MaxTTL:   5000,
+		MaxSpeed: 1.5,
+		MaxTTL:   10000,
 		MaxCount: maxCount,
 	}
 
@@ -99,12 +76,13 @@ func (s *Steam) AddNParticle(n int) {
 		} else if x >= s.Options.Width {
 			x = s.Options.Width - 1
 		}
-		y := 0.0 // steam starts at the bottom
-		maxXSpeed := 0.5
-		vx := rand.Float64()*maxXSpeed - maxXSpeed/2.0                                                  // horizontal velocity can be negative or positive
-		vy := rand.Float64()*s.Options.MaxSpeed*(2.0/5.0) + rand.Float64()*s.Options.MaxSpeed*(3.0/5.0) // steam rises, so vertical velocity is negative
-		minttl := s.Options.MaxTTL / 10                                                                 // minimum TTL is 1/10th of max TTL
-		ttl := rand.Int63n(s.Options.MaxTTL-minttl) + minttl                                            // random TTL between 1 second and max TTL
+		y := 0.0
+		xvariance := 5.0
+		vx := ((rand.Float64()*s.Options.MaxSpeed*((10.0-xvariance)/10.0) + rand.Float64()*s.Options.MaxSpeed*(xvariance/10.0)) * 2.0) - s.Options.MaxSpeed/2 // horizontal velocity is positive, steam rises
+		yvariance := 5.0
+		vy := rand.Float64()*s.Options.MaxSpeed*((10.0-yvariance)/10.0) + rand.Float64()*s.Options.MaxSpeed*(yvariance/10.0) // steam rises, so vertical velocity is negative
+		minttl := s.Options.MaxTTL / 2                                                                                       // minimum TTL is 1/10th of max TTL
+		ttl := rand.Int63n(s.Options.MaxTTL-minttl) + minttl                                                                 // random TTL between 1 second and max TTL
 
 		s.AddParticle(x, y, vx, vy, ttl)
 	}

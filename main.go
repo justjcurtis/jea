@@ -36,14 +36,16 @@ func printMug() {
 }
 
 func main() {
-	steam := prebuilt.NewSteam(32, 60, 3000)
+	steam := prebuilt.NewSteam(32, 7, 300)
 	steam.Init()
+	//ticker
+	ticker := time.NewTicker(100 * time.Millisecond)
 	for {
+		<-ticker.C
 		clearTerminal()
 		steam.Update()
 		result := steam.Display()
 		fmt.Print(result)
 		printMug()
-		sleep(17)
 	}
 }

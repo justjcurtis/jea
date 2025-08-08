@@ -114,6 +114,9 @@ func (p *Particles) Display() string {
 			continue
 		}
 		index := getIndex(particle.X, particle.Y, p.Options.Width)
+		if index < 0 || index >= len(countMap) {
+			continue
+		}
 		countMap[index]++
 	}
 	result := ""
